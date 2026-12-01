@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bento e Lima Advogados · Garanhuns (PE)</title>
+<meta name="description" content="Bento e Lima Advogados, em Garanhuns (PE): Direito Civil, Penal e Previdenciário, com atuação judicial e extrajudicial. Atendimento presencial e online.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="fontes/pagella.woff" as="font" type="font/woff" crossorigin>
+<style>
+  @font-face{font-family:"Pagella";src:url(fontes/pagella.woff) format("woff");font-weight:400;font-display:swap}
+  @font-face{font-family:"Pagella";src:url(fontes/pagella-italic.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+  @font-face{font-family:"Inter";src:url(fontes/inter-400.woff) format("woff");font-weight:400;font-display:swap}
+  @font-face{font-family:"Inter";src:url(fontes/inter-500.woff) format("woff");font-weight:500;font-display:swap}
+  @font-face{font-family:"Inter";src:url(fontes/inter-600.woff) format("woff");font-weight:600 700;font-display:swap}
+  :root{
+    --preto:#0e0e0f; --carvao:#18181a; --carvao-2:#222225;
+    --gelo:#f3f1ec; --gelo-2:#e9e5dd; --papel:#faf8f4;
+    --tinta:#151515; --suave:#5b5853; --metal:#bdb6aa; --metal-2:#8a8276;
+    --linha:rgba(21,21,21,.13); --linha-clara:rgba(243,241,236,.16);
+    --serif:"Pagella","Palatino Linotype","Book Antiqua",Georgia,serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --g:max(20px,min(5vw,72px));
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--gelo);color:var(--tinta);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+  h2{margin:16px 0 0;font-size:clamp(2rem,3.6vw,3rem);line-height:1.1}
+  h1 em,h2 em{font-style:italic}
+  :focus-visible{outline:2px solid var(--metal);outline-offset:3px}
+
+  .rotulo{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--metal-2)}
+  .rotulo::before{content:"";width:30px;height:1px;background:currentColor}
+  .escuro .rotulo,.hero .rotulo{color:var(--metal)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;background:var(--gelo);color:var(--preto);font-size:14px;font-weight:600;letter-spacing:.02em;transition:background .2s}
+  .btn:hover{background:#fff}
+  .btn.contorno{background:transparent;color:var(--gelo);box-shadow:inset 0 0 0 1px rgba(243,241,236,.45)}
+  .btn.contorno:hover{box-shadow:inset 0 0 0 1px var(--gelo)}
+  .btn.escuro-btn{background:var(--preto);color:var(--gelo)}
+  .btn.escuro-btn:hover{background:var(--carvao-2)}
+
+  /* Cabeçalho */
+  header{position:sticky;top:0;z-index:5;background:rgba(14,14,15,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha-clara);color:var(--gelo)}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+  .marca img{height:42px;width:auto;display:block}
+  nav{display:flex;gap:30px;font-size:13.5px;font-weight:500}
+  nav a{color:rgba(243,241,236,.72);transition:color .2s}
+  nav a:hover{color:var(--gelo)}
+  .topo .btn{height:42px;padding:0 18px;font-size:13px}
+  .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--linha-clara);background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;margin-left:auto}
+  .menu-btn span{display:block;width:20px;height:1.5px;background:var(--gelo);transition:transform .2s,opacity .2s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{position:relative;background:var(--preto);color:var(--gelo);padding:clamp(64px,9vw,120px) 0 clamp(28px,3vw,40px);overflow:hidden;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;background:
+      radial-gradient(ellipse 55% 65% at 78% 35%,rgba(189,182,170,.13),transparent 70%),
+      repeating-linear-gradient(90deg,rgba(243,241,236,.035) 0 1px,transparent 1px 160px);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+  .painel-col{position:relative}
+  .painel-col{display:flex;justify-content:flex-end}
+  .hero-mono{width:100%;max-width:520px;opacity:.2;pointer-events:none}
+  .hero-mono img{display:block;width:100%;height:auto}
+  .hero>.wrap{z-index:1}
+  .hero-base{position:relative;z-index:1;margin-top:clamp(56px,7vw,88px);border-top:1px solid var(--linha-clara)}
+  .hero-base .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .hero-base .wrap>div{padding:22px 24px 0;border-left:1px solid var(--linha-clara);font-size:13px;color:rgba(243,241,236,.6);letter-spacing:.02em}
+  .hero-base .wrap>div:first-child{border-left:0;padding-left:0}
+  .hero-base b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;color:var(--gelo);margin-bottom:2px}
+  .hero>.wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,88px);align-items:center}
+  h1{margin:24px 0 0;font-size:clamp(2.6rem,5.4vw,4.6rem);line-height:1.04;letter-spacing:-.005em}
+  h1 em{color:var(--metal)}
+  .lead{margin:26px 0 0;max-width:34rem;font-size:1.125rem;color:rgba(243,241,236,.74)}
+  .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .painel{position:relative;border:1px solid var(--linha-clara);background:linear-gradient(160deg,rgba(34,34,37,.82) 0%,rgba(14,14,15,.9) 100%);backdrop-filter:blur(6px);padding:clamp(28px,3.4vw,44px)}
+  .painel::before,.painel::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--metal);border-style:solid;opacity:.7}
+  .painel::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
+  .painel::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
+  .painel blockquote{position:relative;margin:18px 0 0;font-family:var(--serif);font-size:1.55rem;line-height:1.3}
+  .painel dl{position:relative;margin:30px 0 0;border-top:1px solid var(--linha-clara)}
+  .painel dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha-clara);font-size:14px}
+  .painel dt{color:rgba(243,241,236,.55)}
+  .painel dd{margin:0;text-align:right}
+
+  /* Faixa */
+  .faixa{background:var(--gelo-2);border-bottom:1px solid var(--linha)}
+  .faixa .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .faixa .wrap>div{padding:28px 30px;border-left:1px solid var(--linha)}
+  .faixa .wrap>div:first-child{border-left:0;padding-left:0}
+  .faixa b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem}
+  .faixa span{font-size:.95rem;color:var(--suave)}
+
+  section.bloco{padding:clamp(68px,8vw,116px) 0}
+  .cab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,56px)}
+  .cab p{margin:0;color:var(--suave);font-size:1.0625rem}
+
+  /* Áreas */
+  .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
+  .area{position:relative;background:var(--papel);border:1px solid var(--linha);padding:34px 30px 32px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+  .area:hover{border-color:rgba(21,21,21,.35);transform:translateY(-3px)}
+  .area-topo{display:flex;justify-content:space-between;align-items:flex-start}
+  .area i{font-style:normal;font-family:var(--serif);font-size:15px;color:var(--metal-2);letter-spacing:.12em}
+  .area svg{width:40px;height:40px;stroke:var(--tinta);fill:none;stroke-width:1.2;opacity:.8}
+  .area h3{margin:16px 0 12px;font-size:1.65rem;line-height:1.15}
+  .area p{margin:0 0 18px;color:var(--suave);font-size:.97rem}
+  .area ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;font-size:.93rem}
+  .area li{padding-left:22px;position:relative}
+  .area li::before{content:"";position:absolute;left:0;top:.72em;width:12px;height:1px;background:var(--metal-2)}
+  .area a{margin-top:auto;font-size:13px;font-weight:600;letter-spacing:.02em;border-top:1px solid var(--linha);padding-top:16px}
+  .area a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* Escritório */
+  .escuro{background:var(--preto);color:var(--gelo)}
+  .escritorio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+  .escritorio p{color:rgba(243,241,236,.74);font-size:1.05rem;margin:20px 0 0}
+  .pilares{display:grid;gap:0;border-top:1px solid var(--linha-clara)}
+  .pilar{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--linha-clara)}
+  .pilar b{font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1;color:var(--metal)}
+  .pilar h3{margin:0 0 6px;font-size:1.35rem}
+  .pilar p{margin:0;font-size:.97rem}
+
+  /* Equipe */
+  .equipe{display:grid;grid-template-columns:1fr;gap:clamp(18px,3vw,28px);max-width:980px}
+  .pessoa{display:grid;grid-template-columns:150px 1fr;gap:30px;align-items:start;padding:30px;border:1px solid var(--linha);background:var(--papel)}
+  .p-corpo{min-width:0}
+  .p-dados{margin:20px 0 0;border-top:1px solid var(--linha)}
+  .p-dados div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--linha);font-size:.92rem}
+  .p-dados dt{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);padding-top:3px}
+  .p-dados dd{margin:0}
+  .inicial{aspect-ratio:4/5;background:linear-gradient(160deg,var(--carvao-2),var(--preto));display:grid;place-items:center;color:var(--metal);font-family:var(--serif);font-size:2.5rem;letter-spacing:.06em;position:relative}
+  .inicial::after{content:"";position:absolute;inset:8px;border:1px solid rgba(189,182,170,.22)}
+  .pessoa h3{margin:0;font-size:1.45rem;line-height:1.2}
+  .cargo{margin:6px 0 12px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--metal-2);font-weight:600}
+  .pessoa p{margin:0;color:var(--suave);font-size:.95rem}
+
+  /* Passos */
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+  .passo{border-top:1px solid var(--tinta);padding-top:24px}
+  .passo b{font-family:var(--serif);font-weight:400;font-size:2.2rem;color:var(--metal-2);line-height:1}
+  .passo h3{margin:14px 0 8px;font-size:1.45rem}
+  .passo p{margin:0;color:var(--suave)}
+
+  /* Dúvidas */
+  .duvidas{background:var(--gelo-2);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .duvidas .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:start}
+  .lista{border-top:1px solid var(--linha)}
+  details{border-bottom:1px solid var(--linha)}
+  summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.3rem;line-height:1.3}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--sans);font-size:22px;font-weight:400;color:var(--metal-2);flex:none}
+  details[open] summary::after{content:"−"}
+  details p{margin:0 0 22px;color:var(--suave);max-width:40rem}
+
+  /* Contato */
+  .contato .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+  .contato .lead{color:var(--suave);margin-top:18px}
+  .dados{border-top:1px solid var(--linha)}
+  .dados div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--linha)}
+  .dados div>span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);padding-top:4px}
+  .dados p{margin:0}
+  .mapa{position:relative;margin-top:22px;height:220px;overflow:hidden;border:1px solid var(--linha)}
+  .mapa svg{position:absolute;inset:0;width:100%;height:100%}
+  .pino{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+  .pino b{background:var(--preto);color:var(--gelo);font-weight:600;font-size:12.5px;padding:7px 12px;white-space:nowrap;letter-spacing:.04em}
+  .pino i{width:12px;height:12px;border-radius:50%;background:var(--preto);box-shadow:0 0 0 6px rgba(14,14,15,.18)}
+  .ver-mapa{position:absolute;right:12px;bottom:12px;background:var(--papel);border:1px solid var(--linha);padding:8px 12px;font-size:12.5px;font-weight:600}
+
+  /* Rodapé */
+  footer{background:var(--preto);color:rgba(243,241,236,.66);padding:64px 0 28px;font-size:14px}
+  .r-top{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--linha-clara)}
+  .r-marca img{height:56px;width:auto;display:block}
+  .r-marca p{margin:20px 0 0;max-width:30em}
+  .r-col{display:flex;flex-direction:column;gap:10px;line-height:1.5}
+  .r-col h4{margin:4px 0 6px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--metal);font-weight:600}
+  .r-col a:hover{color:var(--gelo)}
+  .r-base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:12.5px;color:rgba(243,241,236,.5)}
+  .r-base>span{max-width:72ch}
+  .credito{display:inline-flex;align-items:center;gap:8px;color:rgba(243,241,236,.75)}
+  .credito img{border-radius:6px}
+  .credito b{color:var(--gelo);font-weight:600}
+
+  .zap{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+  .zap svg{width:28px;height:28px;fill:#fff}
+
+  @media (max-width:960px){
+    .menu-btn{display:flex}
+    nav#menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--preto);border-bottom:1px solid var(--linha-clara);padding:6px var(--g) 18px}
+    nav#menu.aberto{display:flex}
+    nav#menu a{font-size:17px;color:var(--gelo);padding:14px 2px;border-bottom:1px solid var(--linha-clara)}
+    .hero>.wrap,.cab,.contato .wrap,.duvidas .wrap,.escritorio .wrap{grid-template-columns:1fr}
+    .areas,.passos,.equipe{grid-template-columns:1fr}
+    .faixa .wrap{grid-template-columns:1fr}
+    .faixa .wrap>div{border-left:0;border-top:1px solid var(--linha);padding:20px 0}
+    .faixa .wrap>div:first-child{border-top:0}
+    .r-top{grid-template-columns:1fr 1fr}.r-marca{grid-column:span 2}
+  }
+  @media (max-width:560px){
+    .topo{height:66px}
+    .marca img{height:34px}
+    .topo .btn{display:none}
+    .hero{padding-top:48px}
+    .acoes .btn{width:100%}
+    .painel blockquote{font-size:1.3rem}
+    .pessoa{grid-template-columns:1fr;gap:18px;padding:22px}.inicial{width:84px}.p-dados div{grid-template-columns:84px 1fr}
+    .inicial{font-size:1.7rem}
+    .pessoa h3{font-size:1.2rem}
+    .cargo{font-size:10.5px;letter-spacing:.14em}
+    .dados div{grid-template-columns:1fr;gap:4px}
+    .r-top{grid-template-columns:1fr}.r-marca{grid-column:auto}
+    .area{padding:28px 22px 26px}
+  }
+  .escritorio{position:relative;overflow:hidden}
+  .escritorio::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(243,241,236,.03) 0 1px,transparent 1px 160px);pointer-events:none}
+  .escritorio .wrap{position:relative}
+  .revela{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .revela.visivel{opacity:1;transform:none}
+  @media (max-width:960px){.painel-col{justify-content:flex-start}.hero-mono{max-width:300px;opacity:.14}.hero-base .wrap{grid-template-columns:1fr}.hero-base .wrap>div{border-left:0;padding:16px 0;border-top:1px solid var(--linha-clara)}.hero-base .wrap>div:first-child{border-top:0}}
+  @media (max-width:560px){.hero-base{display:none}.hero{padding:40px 0 44px;min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center}.painel-col{display:none}.hero .lead{font-size:1rem;margin-top:20px}.hero .acoes{margin-top:28px}}
+  @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#inicio" aria-label="Bento e Lima Advogados, início"><img src="img/logo-claro.png" alt="Bento e Lima Advogados" width="785" height="253"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Principal"><a href="#areas">Áreas de atuação</a><a href="#escritorio">O escritório</a><a href="#advogados">Advogados</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+    <a class="btn" href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Bento%20e%20Lima%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar atendimento</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <div class="rotulo">Advocacia em Garanhuns · PE</div>
+        <h1>Compromisso com a Justiça. <em>Excelência na solução.</em></h1>
+        <p class="lead">Atuação em Direito Civil, Penal e Previdenciário, nas esferas judicial e extrajudicial, com ética, profissionalismo e atendimento presencial ou online.</p>
+        <div class="acoes">
+          <a class="btn" href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Bento%20e%20Lima%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Agendar pelo WhatsApp ↗</a>
+          <a class="btn contorno" href="#areas">Conhecer as áreas</a>
+        </div>
+      </div>
+      <div class="painel-col">
+      <div class="hero-mono" aria-hidden="true"><img src="img/monograma-claro.png" alt=""></div>
+      </div>
+    </div>
+    <div class="hero-base">
+      <div class="wrap">
+        <div><b>Direito Civil</b>Contratos, indenizações e consumidor</div>
+        <div><b>Direito Penal</b>Defesa técnica em todas as fases</div>
+        <div><b>Direito Previdenciário</b>Benefícios e revisões junto ao INSS</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <div class="wrap">
+      <div><b>Ética</b><span>Conduta transparente, do primeiro contato ao fim do caso.</span></div>
+      <div><b>Clareza</b><span>Seus direitos e as próximas etapas explicados sem juridiquês.</span></div>
+      <div><b>Proximidade</b><span>Atendimento direto com os advogados do escritório.</span></div>
+    </div>
+  </div>
+
+  <section class="bloco" id="areas">
+    <div class="wrap">
+      <div class="cab revela">
+        <div><div class="rotulo">Áreas de atuação</div><h2>Como podemos <em>ajudar</em></h2></div>
+        <p>Três frentes de atuação, com acompanhamento de cada etapa, dentro e fora dos tribunais.</p>
+      </div>
+      <div class="areas">
+        <article class="revela area">
+          <div class="area-topo"><i>I</i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5h13l6 6v24H11z"/><path d="M24 5v6h6M15 18h11M15 23h11M15 28h7"/></svg></div><h3>Direito Civil</h3>
+          <p>Questões do dia a dia que envolvem contratos, patrimônio e relações entre pessoas.</p>
+          <ul><li>Contratos e cobranças</li><li>Indenizações e responsabilidade civil</li><li>Direito do consumidor</li></ul>
+          <a href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20Civil." target="_blank" rel="noopener">Perguntar sobre Direito Civil →</a>
+        </article>
+        <article class="revela area">
+          <div class="area-topo"><i>II</i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M12 34h16M8 11h24M20 8v3"/><path d="M8 11l-5 11h10zM32 11l-5 11h10z"/></svg></div><h3>Direito Penal</h3>
+          <p>Defesa técnica com sigilo e respeito, acompanhando o cliente em todas as fases.</p>
+          <ul><li>Inquéritos e processos criminais</li><li>Audiências e acompanhamento</li><li>Recursos</li></ul>
+          <a href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20Penal." target="_blank" rel="noopener">Perguntar sobre Direito Penal →</a>
+        </article>
+        <article class="revela area">
+          <div class="area-topo"><i>III</i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5l12 5v9c0 8-5 13-12 16C13 32 8 27 8 19v-9z"/><path d="M15 20l4 4 7-8"/></svg></div><h3>Direito Previdenciário</h3>
+          <p>Orientação e acompanhamento de pedidos e benefícios junto ao INSS.</p>
+          <ul><li>Aposentadorias e pensões</li><li>Auxílios e BPC/LOAS</li><li>Revisão de benefícios</li></ul>
+          <a href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20uma%20orienta%C3%A7%C3%A3o%20sobre%20Direito%20Previdenci%C3%A1rio." target="_blank" rel="noopener">Perguntar sobre Previdenciário →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco escuro escritorio" id="escritorio">
+    <div class="wrap">
+      <div>
+        <div class="rotulo">O escritório</div>
+        <h2>Dentro e fora <em>dos tribunais.</em></h2>
+        <p>Nem toda questão precisa começar por um processo. Cada caso é analisado para indicar o caminho mais adequado, seja por acordo e solução extrajudicial, seja pela via judicial.</p>
+        <p>Em Garanhuns ou à distância, o atendimento é feito diretamente pelos advogados do escritório.</p>
+      </div>
+      <div class="pilares">
+        <div class="revela pilar"><b>01</b><div><h3>Atuação judicial</h3><p>Acompanhamento de processos em todas as fases, com atualizações sobre cada etapa.</p></div></div>
+        <div class="revela pilar"><b>02</b><div><h3>Atuação extrajudicial</h3><p>Orientação preventiva, análise de documentos e busca de acordos quando possível.</p></div></div>
+        <div class="revela pilar"><b>03</b><div><h3>Presencial e online</h3><p>Atendimento no escritório ou por chamada de vídeo, para quem está em outra cidade.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="advogados">
+    <div class="wrap">
+      <div class="cab revela">
+        <div><div class="rotulo">Advogados</div><h2>Quem cuida do <em>seu caso</em></h2></div>
+        <p>Você é atendido diretamente pelos sócios do escritório, do primeiro contato ao encerramento.</p>
+      </div>
+      <div class="equipe">
+        <article class="revela pessoa">
+          <div class="inicial" aria-hidden="true">JB</div>
+          <div class="p-corpo">
+            <h3>Dr. Junio Paulo Bento de Almeida</h3>
+            <div class="cargo">Advogado · Sócio</div>
+            <p>Sócio do Bento e Lima Advogados, atua na advocacia em Pernambuco e Alagoas nas áreas Civil, Penal e Previdenciária, tanto em processos judiciais quanto na orientação extrajudicial.</p>
+            <dl class="p-dados">
+              <div><dt>Inscrição</dt><dd>OAB/PE nº 39.541</dd></div>
+              <div><dt>Áreas</dt><dd>Civil · Penal · Previdenciário</dd></div>
+              <div><dt>Atuação</dt><dd>Pernambuco e Alagoas</dd></div>
+            </dl>
+          </div>
+        </article>
+        <article class="revela pessoa">
+          <div class="inicial" aria-hidden="true">EL</div>
+          <div class="p-corpo">
+            <h3>Dra. Ericca Millena Vasconcelos de Lima</h3>
+            <div class="cargo">Advogada · Sócia</div>
+            <p>Sócia do Bento e Lima Advogados, inscrita na OAB/PE desde 2015. Atua perante a Justiça Estadual de Pernambuco e a Justiça Federal da 5ª Região, incluindo demandas previdenciárias junto ao INSS.</p>
+            <dl class="p-dados">
+              <div><dt>Inscrição</dt><dd>OAB/PE nº 39.534</dd></div>
+              <div><dt>Áreas</dt><dd>Civil · Penal · Previdenciário</dd></div>
+              <div><dt>Atuação</dt><dd>TJPE e TRF da 5ª Região</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="atendimento" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab revela">
+        <div><div class="rotulo">Atendimento</div><h2>Como funciona</h2></div>
+        <p>Atendimento com hora marcada, para dar a cada caso o tempo e a atenção que ele merece.</p>
+      </div>
+      <div class="passos">
+        <div class="revela passo"><b>01</b><h3>Contato</h3><p>Você chama pelo WhatsApp e conta brevemente a sua situação.</p></div>
+        <div class="revela passo"><b>02</b><h3>Conversa</h3><p>Marcamos um horário, no escritório ou por chamada de vídeo.</p></div>
+        <div class="revela passo"><b>03</b><h3>Orientação</h3><p>O caso é analisado e os caminhos possíveis são explicados com clareza.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco duvidas" id="duvidas">
+    <div class="wrap">
+      <div><div class="rotulo">Dúvidas frequentes</div><h2>Antes do seu <em>atendimento</em></h2></div>
+      <div class="lista">
+        <details open><summary>Como faço para agendar?</summary><p>Basta chamar pelo WhatsApp, contar brevemente a sua situação e escolher o melhor horário. O atendimento é feito com hora marcada.</p></details>
+        <details><summary>O atendimento pode ser online?</summary><p>Sim. Além do atendimento no escritório, em Garanhuns, é possível conversar por chamada de vídeo, inclusive para quem mora em outra cidade.</p></details>
+        <details><summary>O que levar para o primeiro atendimento?</summary><p>Documento de identificação e os documentos ligados ao seu caso, como contratos, comprovantes, cartas do INSS ou decisões anteriores. Se tiver dúvida, informamos no agendamento.</p></details>
+        <details><summary>Como acompanho o andamento do meu caso?</summary><p>Você recebe atualizações sobre cada etapa e pode falar com o escritório sempre que precisar.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco contato" id="contato">
+    <div class="wrap">
+      <div>
+        <div class="rotulo">Contato</div>
+        <h2>Agende seu <em>atendimento</em></h2>
+        <p class="lead">Fale com o escritório pelo WhatsApp e marque o melhor horário para você.</p>
+        <div class="acoes"><a class="btn escuro-btn" href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Bento%20e%20Lima%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener">Conversar pelo WhatsApp ↗</a></div>
+      </div>
+      <div>
+        <div class="dados">
+          <div><span>Endereço</span><p>R. Dr. José Mariano, 100-B · Santo Antônio<br>Garanhuns – PE</p></div>
+          <div><span>Horário</span><p>Segunda a sexta · 8h às 17h<br>Sábado · 9h às 13h</p></div>
+          <div><span>WhatsApp</span><p><a href="https://wa.me/5587981143480" target="_blank" rel="noopener">(87) 98114-3480</a></p></div>
+        </div>
+        <div class="mapa"><svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="240" fill="#e4e0d8"/><g stroke="#f3f1ec" stroke-width="14" stroke-linecap="round"><path d="M-20 70 L620 50"/><path d="M-20 175 L620 160"/><path d="M110 -20 L140 260"/><path d="M330 -20 L315 260"/><path d="M500 -20 L525 260"/></g><g stroke="#f3f1ec" stroke-width="6" opacity=".85"><path d="M-20 120 L620 105"/><path d="M220 -20 L228 260"/><path d="M420 -20 L428 260"/></g><rect x="350" y="120" width="60" height="34" rx="4" fill="#d6dbcc"/></svg><span class="pino"><b>Bento e Lima</b><i></i></span><a class="ver-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Dr.+Jos%C3%A9+Mariano,+100+B,+Santo+Ant%C3%B4nio,+Garanhuns+-+PE" target="_blank" rel="noopener">Ver no Google Maps ↗</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="r-top">
+      <div class="r-marca">
+        <img src="img/logo-claro.png" alt="Bento e Lima Advogados" width="785" height="253">
+        <p>Compromisso com a Justiça. Excelência na solução, com ética e profissionalismo. Direito Civil, Penal e Previdenciário.</p>
+      </div>
+      <div class="r-col"><h4>Navegue</h4><a href="#areas">Áreas de atuação</a><a href="#escritorio">O escritório</a><a href="#advogados">Advogados</a><a href="#duvidas">Dúvidas</a></div>
+      <div class="r-col"><h4>Contato</h4><a href="https://wa.me/5587981143480" target="_blank" rel="noopener">WhatsApp: (87) 98114-3480</a><span>R. Dr. José Mariano, 100-B<br>Santo Antônio, Garanhuns – PE</span></div>
+      <div class="r-col"><h4>Horário</h4><span>Seg. a sex. · 8h às 17h<br>Sábado · 9h às 13h</span></div>
+    </div>
+    <div class="r-base">
+      <span>© 2026 Bento e Lima Advogados · Dr. Junio Paulo Bento de Almeida, OAB/PE nº 39.541 · Dra. Ericca Millena Vasconcelos de Lima, OAB/PE nº 39.534 · Conteúdo de caráter informativo, conforme as normas de publicidade da OAB.</span>
+      <a class="credito" href="https://byteeforma.com.br" target="_blank" rel="noopener"><span>Site por</span><img src="img/byteeforma.svg" alt="" width="24" height="24"><b>Byte &amp; Forma</b></a>
+    </div>
+  </div>
+</footer>
+<a class="zap" href="https://wa.me/5587981143480?text=Ol%C3%A1%21%20Vim%20pelo%20site%20do%20Bento%20e%20Lima%20Advogados%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;
+function f(){m.classList.remove('aberto');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menu')}
+b.addEventListener('click',function(){var a=!m.classList.contains('aberto');m.classList.toggle('aberto',a);b.setAttribute('aria-expanded',String(a));b.setAttribute('aria-label',a?'Fechar menu':'Abrir menu')});
+m.addEventListener('click',function(e){if(e.target.closest('a'))f()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')f()});
+document.addEventListener('click',function(e){if(!e.target.closest('header'))f()});})();
+(function(){var els=document.querySelectorAll('.revela');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visivel')});return}
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e,i){e.style.transitionDelay=(e.parentElement.children.length>1?Array.prototype.indexOf.call(e.parentElement.children,e)*80:0)+'ms';io.observe(e)});})();
+</script>
+</body>
+</html>
